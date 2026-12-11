@@ -94,4 +94,3 @@ Human review decisions are not stored permanently. The application does not init
 
 ## Demo
 
-Demo video link to be added before submission.
