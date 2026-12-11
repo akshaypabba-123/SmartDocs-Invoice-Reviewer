@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartDocs - Invoice Reviewer</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <header>
+        <h1>SmartDocs</h1>
+        <p>Invoice Processing and Verification</p>
+    </header>
+
+    <main>
+        <section class="upload-box">
+            <h2>Upload Invoice</h2>
+
+            <p>Upload a supplier invoice to extract and verify its details.</p>
+
+            <form id="invoiceForm">
+                <input type="file" id="invoiceFile"
+                       accept=".pdf,.png,.jpg,.jpeg" required>
+
+                <button type="submit">Analyze Invoice</button>
+            </form>
+
+            <p id="status"></p>
+        </section>
+
+        <details id="previewSection" hidden>
+            <summary>View Original Invoice</summary>
+            <div id="invoicePreview"></div>
+        </details>
+
+        <section id="result"></section>
+    </main>
+
+    <script src="/static/script.js"></script>
+
+    <script>
+        const fileInput = document.getElementById("invoiceFile");
+        const previewSection = document.getElementById("previewSection");
+        const preview = document.getElementById("invoicePreview");
+
+        let previewUrl = null;
+
+        fileInput.addEventListener("change", function () {
+            const file = fileInput.files[0];
+
+            preview.textContent = "";
+
+            if (previewUrl) {
+                URL.revokeObjectURL(previewUrl);
+                previewUrl = null;
+            }
+
+            previewSection.hidden = true;
+
+            document.getElementById("result").textContent = "";
+            document.getElementById("status").textContent = "";
+
+            if (!file) return;
+
+            previewUrl = URL.createObjectURL(file);
+
+            let element;
+
+            if (file.name.toLowerCase().endsWith(".pdf")) {
+                element = document.createElement("iframe");
+                element.style.height = "550px";
+                element.title = "Original PDF invoice";
+            } else {
+                element = document.createElement("img");
+                element.alt = "Original invoice";
+            }
+
+            element.src = previewUrl;
+            element.style.width = "100%";
+            element.style.marginTop = "15px";
+            element.style.borderRadius = "8px";
+
+            preview.appendChild(element);
+            previewSection.hidden = false;
+        });
+    </script>
+
+</body>
+</html>

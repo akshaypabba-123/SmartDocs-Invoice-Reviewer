@@ -1,0 +1,186 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f8;
+    color: #243447;
+}
+
+header {
+    background-color: #183b4e;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 32px;
+}
+
+header p {
+    margin-bottom: 0;
+    color: #dce7ed;
+}
+
+main {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+/* Invoice upload section */
+
+.upload-box {
+    background-color: white;
+    padding: 35px;
+    border: 1px solid #dce2e8;
+    border-radius: 12px;
+    text-align: center;
+}
+
+input[type="file"] {
+    display: block;
+    width: 100%;
+    padding: 25px;
+    margin: 25px 0;
+    border: 2px dashed #aabac5;
+    border-radius: 8px;
+    background-color: #f8fafb;
+}
+
+button {
+    background-color: #087f8c;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #066570;
+}
+
+#status {
+    margin-top: 20px;
+    line-height: 1.5;
+}
+
+/* Extracted invoice details */
+
+#result {
+    margin-top: 25px;
+}
+
+#result:not(:empty) {
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid #dce2e8;
+    overflow-x: auto;
+}
+
+#result h2 {
+    color: #183b4e;
+    margin: 15px 0 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0 30px;
+}
+
+td {
+    padding: 14px;
+    border-bottom: 1px solid #dce2e8;
+    overflow-wrap: anywhere;
+}
+
+td:first-child {
+    font-weight: bold;
+    width: 40%;
+    background-color: #f4f6f8;
+}
+
+/* Invoice line items */
+
+.items-table th {
+    background-color: #183b4e;
+    color: white;
+    padding: 14px;
+    text-align: left;
+}
+
+.items-table td {
+    font-weight: normal;
+    background-color: white;
+}
+
+.items-table td:first-child {
+    width: 40%;
+}
+
+.items-table td:not(:first-child),
+.items-table th:not(:first-child) {
+    text-align: right;
+}
+
+.items-table tr:hover td {
+    background-color: #f4f6f8;
+}
+
+/* Extracted OCR text */
+
+details {
+    background-color: #f8fafb;
+    border: 1px solid #dce2e8;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+summary {
+    cursor: pointer;
+    color: #087f8c;
+    font-weight: bold;
+}
+
+pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+/* Mobile screen support */
+
+@media (max-width: 600px) {
+    main {
+        margin: 15px auto;
+        padding: 12px;
+    }
+
+    .upload-box {
+        padding: 20px;
+    }
+
+    #result:not(:empty) {
+        padding: 15px;
+    }
+
+    td, .items-table th {
+        padding: 10px;
+        font-size: 13px;
+    }
+
+    input[type="file"] {
+        padding: 12px;
+    }
+}
